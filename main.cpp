@@ -90,6 +90,7 @@ void print_list(){
     }
     file.close();
   }
+  
      
 }
 void add_node(){
@@ -116,44 +117,89 @@ void print_ID(int IDs){
     cout<<"нет записки с таким айди"<<'\n';
   }
 }
+
 void select_id(){
   int id;
   cout<<"введите ID"<<'\n';
   cin>>id;
   print_ID(id);
 }
-void menu(){
+//удаление по ID
+/*void delete_id(const int ID){
+  ifstream file("task.txt");
+  if(!file.is_open())return;
+  
+  string line;
+  while (getline(file,line))
+  {
+    size_t pos = line.find('|');
+    if(pos!=string::npos){
+    int id = stoi(line.substr(0,pos));
+    if(ID == id){
+
+    }
+}
+}
+}*/
+
+void clear(){
+  ofstream file("task.txt", ios::trunc);
+    file.close();
+  Node* current = head;
+    while (current) {
+        Node* next = current->next;  
+        delete current;              
+        current = next;              
+    }
+  head = nullptr;
+  tail = nullptr;
+  cout<<"список очищен!!!"<<'\n';
+}
+
+};
+void menu(List &test){
+  while(true){
   for(int i = 0;i<50;i++){
     cout<<'\n';
   }
 int select;
-cout<<"выберете действие из доступных: "<<'\n';
-cout<<"1.добавить заметку"<<'\n';
-cout<<"2.вывести все заметки"<<'\n';
-cout<<"3.вывести заметку по ID"<<'\n';
+cout<<"=============Ежедневник============="<<'\n';
+cout<<"||выберете действие из доступных: ||"<<'\n';
+cout<<"||1.добавить заметку              ||"<<'\n';
+cout<<"||2.вывести все заметки           ||"<<'\n';
+cout<<"||3.вывести заметку по ID         ||"<<'\n';
+cout<<"||4.очистить список задач         ||"<<'\n';
+cout<<"||5.ВЫХОД                         ||"<<'\n';
+cout<<"<<";
 cin>>select;
-List test;
 
 switch (select)
     {
       case 1:
       test.add_node();
-      test.menu();
+      
       break;
       case 2:
       test.print_list();
-      test.menu();
+      
       break;
       case 3:
       test.select_id();
-      test.menu();
       break;
+      case 4:
+      test.clear();
+      break;
+      case 5:
+      cout<<"До свидания"<<'\n';
+      return;
+    }
+    cout << "\nНажмите Enter для продолжения...";
+    cin.ignore();
+    cin.get();
     }
   }
-};
-
 int main(){
 setlocale(LC_ALL,"RU");
 List test;
-test.menu();
+menu(test);
 }
